@@ -1,0 +1,9 @@
+# Local model for a 4 GB GPU (e.g. RTX 2050). Build once:
+#   ollama create research-qwen3-4b -f Modelfile.local
+# then set LOCAL_MODEL=research-qwen3-4b in .env.
+# qwen3:4b-instruct answers directly (no long "thinking"), which is much faster here.
+# 8192 tokens of context fits three 4,000-character pages; Ollama puts what doesn't fit
+# in video memory on the CPU, so it gets slower rather than crashing.
+FROM qwen3:4b-instruct
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.3

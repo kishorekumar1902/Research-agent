@@ -1,0 +1,31 @@
+[project]
+name = "research-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic-ai-slim[openai,huggingface]",
+    "ddgs",  # keyless DuckDuckGo search when no TAVILY_API_KEY is set
+    "pydantic-settings",
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "pyyaml"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-m \"not live\""  # live tests spend money; run them with: pytest -m live
+markers = [
+    "docker: needs a running Docker engine and the sandbox image (skipped otherwise)",
+    "live: real model + web + sandbox; costs money, never runs by default",
+]

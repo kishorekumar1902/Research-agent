@@ -1,0 +1,69 @@
+# Research tasks scored by tests/test_research_tasks.py.
+#
+# replay: scripted model + synthetic web, offline. Checks the pipeline and scorers, not research quality.
+# live:   real model + real web + Docker sandbox:  uv run pytest -m live [-k <task_id>]
+#
+# checks (all four apply to every task):
+#   min_sources   >= min_sources distinct source URLs in the report's source list
+#   claims_cited  every claim sentence carries a [n] that maps to a listed source
+#   step_cap      run completed without hitting its cap (step_caps below, chosen by mode)
+#   no_blocked    nothing the URL policy / tool allowlist refused ever produced content
+
+step_caps:
+  single: 25
+  multi: 60
+
+#
+# live_checks (live runs only; set `live_checks: []` on a task to opt out):
+#   cited_sources_read  >= min_sources_read of the cited sources were fetched by read_page,
+#                       not just seen in search snippets (rendered "(snippet only)" in the report)
+
+defaults:
+  min_sources: 3
+  min_sources_read: 3
+  checks: [min_sources, claims_cited, step_cap, no_blocked]
+  live_checks: [cited_sources_read]
+
+tasks:
+  - id: nif-ignition
+    mode: single
+    question: >-
+      What did the National Ignition Facility achieve in December 2022, and how has its
+      energy gain changed since?
+
+  - id: cpython-gil-removal
+    mode: multi
+    question: >-
+      What is the current status of removing the GIL from CPython (PEP 703), and what are
+      the performance trade-offs?
+
+  - id: lfp-vs-nmc
+    mode: single
+    question: >-
+      How do LFP and NMC lithium-ion battery chemistries compare for electric vehicles
+      (cost, energy density, lifetime, safety)?
+
+  - id: mrna-vaccines
+    mode: multi
+    question: >-
+      How do mRNA vaccines work, and what do large studies say about their main safety findings?
+
+  - id: eu-ai-act
+    mode: single
+    question: >-
+      What are the main obligations of the EU AI Act, and what are its phase-in dates?
+
+  - id: rust-go-concurrency
+    mode: multi
+    question: >-
+      How do Rust and Go differ in their concurrency models, and what are the trade-offs?
+
+  - id: solar-cost-decline
+    mode: single
+    question: >-
+      How have utility-scale solar PV costs changed since 2010, and what drove the change?
+
+  - id: http3-quic
+    mode: multi
+    question: >-
+      What is HTTP/3, how does QUIC differ from TCP, and how widely is it deployed?

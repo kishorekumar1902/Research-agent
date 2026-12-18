@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.egg-info/
+.pytest_cache/
+logs/
+backup-before-free-version/
+*.zip
+Research_Agent_Project_Report.docx
